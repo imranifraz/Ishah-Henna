@@ -713,10 +713,11 @@ function useReels() {
   );
   useEffect(() => {
     let alive = true;
-    const fromApi = () =>
-      fetch("/api/reels")
+    const load = (url) =>
+      fetch(url)
         .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((d) => (d.reels || []).map((p) => ({ id: p.id, permalink: p.permalink, thumb: p.thumb })));
+        .then((d) => (d.reels?.length ? d.reels.map((p) => ({ id: p.id, permalink: p.permalink, thumb: p.thumb })) : Promise.reject()));
+    const fromApi = () => load("/api/reels").catch(() => load("/api/reels.php"));
     // Static hosting (no /api): read the Behold feed straight from the browser.
     const fromFeed = () =>
       fetch(REELS_FEED_URL)

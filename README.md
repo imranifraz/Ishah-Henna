@@ -10,13 +10,14 @@ Photos live in `public/images`.
 The Reels section reads `REEL_CODES` in `src/content.js` (the code is the part after `/reel/` in a reel's URL).
 Add a new reel by putting its code at the top of the list.
 
-### Fully automatic (recommended)
-The site calls `/api/reels` (`api/reels.js`), which reads the latest reels from @ishahhenna. Set ONE of these
-environment variables in your hosting (e.g. Vercel > Settings > Environment Variables), then redeploy:
-- `IG_ACCESS_TOKEN`: official Instagram long-lived access token (account must be Business/Creator), or
-- `REELS_FEED_URL`: JSON feed URL from a free https://behold.so feed connected to @ishahhenna.
+### Fully automatic (no setup)
+The site loads the latest reels of @ishahhenna by itself, with no key needed:
+- `npm run dev` / Vercel: `/api/reels` (`api/reels.js`) reads Instagram's public profile embed.
+- Hostinger / PHP hosting: `public/api/reels.php` is copied into `dist/api/` on build and does the same.
+- Optional extras for more reliability: env `IG_ACCESS_TOKEN` (official token) or `REELS_FEED_URL` (Behold feed).
 
-New reels then appear on the website automatically. Until one is set, the `REEL_CODES` list is shown.
+Only the newest ~6 reels are available this way. If Instagram changes its embed or blocks the request,
+the `REEL_CODES` list in `src/content.js` is shown instead.
 
 ## Live Google reviews
 
