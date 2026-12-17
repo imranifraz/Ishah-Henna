@@ -11,10 +11,12 @@ The Reels section reads `REEL_CODES` in `src/content.js` (the code is the part a
 Add a new reel by putting its code at the top of the list.
 
 ### Fully automatic (recommended)
-1. Create a free feed at https://behold.so and connect @ishahhenna (needs the Instagram account to be a
-   Business/Creator account).
-2. Copy the feed's JSON URL into `REELS_FEED_URL` in `src/content.js`.
-3. New reels then appear on the website automatically; no code change needed.
+The site calls `/api/reels` (`api/reels.js`), which reads the latest reels from @ishahhenna. Set ONE of these
+environment variables in your hosting (e.g. Vercel > Settings > Environment Variables), then redeploy:
+- `IG_ACCESS_TOKEN`: official Instagram long-lived access token (account must be Business/Creator), or
+- `REELS_FEED_URL`: JSON feed URL from a free https://behold.so feed connected to @ishahhenna.
+
+New reels then appear on the website automatically. Until one is set, the `REEL_CODES` list is shown.
 
 ## Live Google reviews
 

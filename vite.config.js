@@ -1,9 +1,20 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fetchGoogleReviews } from "./api/googleReviews.mjs";
+import { fetchInstagramReels } from "./api/instagramReels.mjs";
 
 function reviewsApi() {
   const attach = (middlewares) => {
+    middlewares.use("/api/reels", async (_req, res) => {
+      res.setHeader("Content-Type", "application/json");
+      try {
+        res.setHeader("Cache-Control", "public, max-age=1800");
+        res.end(JSON.stringify(await fetchInstagramReels()));
+      } catch {
+        res.statusCode = 502;
+        res.end(JSON.stringify({ error: "Could not load reels" }));
+      }
+    });
     middlewares.use("/api/reviews", async (_req, res) => {
       try {
         const data = await fetchGoogleReviews();

@@ -32,7 +32,6 @@ import {
   REVIEWS_API,
   RATING,
   REEL_CODES,
-  REELS_FEED_URL,
   GOOGLE_MAPS_URL,
   MAP_EMBED,
   ADDRESS,
@@ -706,26 +705,17 @@ function Reviews({ t }) {
   );
 }
 
-// Reels: uses REELS_FEED_URL (Behold.so JSON feed) for automatic updates when set,
-// otherwise falls back to the REEL_CODES list in content.js.
+// Reels: auto-fetched from /api/reels (Instagram @ishahhenna); falls back to REEL_CODES in content.js.
 function useReels() {
   const [items, setItems] = useState(() =>
     REEL_CODES.map((code) => ({ id: code, permalink: `https://www.instagram.com/reel/${code}/`, thumb: null }))
   );
   useEffect(() => {
-    if (!REELS_FEED_URL) return;
     let alive = true;
-    fetch(REELS_FEED_URL)
-      .then((r) => r.json())
+    fetch("/api/reels")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => {
-        const posts = (d.posts || d.data || []).filter((p) =>
-          String(p.mediaType || p.media_type || "").toUpperCase().match(/VIDEO|REEL/)
-        );
-        const mapped = posts.slice(0, 8).map((p) => ({
-          id: p.id,
-          permalink: p.permalink,
-          thumb: p.thumbnailUrl || p.sizes?.medium?.mediaUrl || p.thumbnail_url || null,
-        }));
+        const mapped = (d.reels || []).map((p) => ({ id: p.id, permalink: p.permalink, thumb: p.thumb }));
         if (alive && mapped.length) setItems(mapped);
       })
       .catch(() => {});
