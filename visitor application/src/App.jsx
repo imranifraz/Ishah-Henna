@@ -27,6 +27,7 @@ import {
   content,
   LANGS,
   heroPhotos,
+  siteImages,
   galleryPhotos,
   reviews,
   REVIEWS_API,
@@ -515,12 +516,12 @@ function Promise({ t }) {
         <div className="promise__prints">
           <motion.figure className="promise__float promise__float--tradition" style={{ y: yTradition }}>
             <div className="promise__print promise__print--tradition">
-              <img src="/images/promise-tradition.jpg" alt="The art of tradition — elegance in every line" />
+              <img src={siteImages.promiseTradition} alt="The art of tradition — elegance in every line" />
             </div>
           </motion.figure>
           <motion.figure className="promise__float promise__float--stain" style={{ y: yStain }}>
             <div className="promise__print promise__print--stain">
-              <img src="/images/promise-stain.jpg" alt="A stain that speaks for itself" />
+              <img src={siteImages.promiseStain} alt="A stain that speaks for itself" />
             </div>
           </motion.figure>
         </div>
@@ -534,7 +535,7 @@ function Cones({ t, reduce }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const yA = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [40, -40]);
   const yB = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [90, -70]);
-  const imgs = { normal: "/images/product-cones-powder.jpg", bridal: "/images/bridal-cones.jpg" };
+  const imgs = { normal: siteImages.coneNormal, bridal: siteImages.coneBridal };
   return (
     <section id="cones" className="section cones" ref={ref}>
       <Sprig className="cones__sprig" />
@@ -611,7 +612,7 @@ function Journey({ t, reduce }) {
           </div>
         </div>
         <motion.figure className="journey__img" style={{ y: imgY }}>
-          <img src="/images/know-your-henna.jpg" alt="Know your henna — the natural colour journey" loading="lazy" />
+          <img src={siteImages.knowYourHenna} alt="Know your henna — the natural colour journey" loading="lazy" />
         </motion.figure>
       </div>
     </section>

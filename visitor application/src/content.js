@@ -1,9 +1,9 @@
-export const PHONE_DISPLAY = "+91 93604 79559";
-export const PHONE_TEL = "+919360479559";
-export const WA_NUMBER = "919360479559";
-export const INSTAGRAM = "https://www.instagram.com/ishahhenna/";
-export const YOUTUBE = "https://www.youtube.com/@IshahHenna";
-export const FACEBOOK = "https://www.facebook.com/profile.php?id=61576153333351";
+export let PHONE_DISPLAY = "+91 93604 79559";
+export let PHONE_TEL = "+919360479559";
+export let WA_NUMBER = "919360479559";
+export let INSTAGRAM = "https://www.instagram.com/ishahhenna/";
+export let YOUTUBE = "https://www.youtube.com/@IshahHenna";
+export let FACEBOOK = "https://www.facebook.com/profile.php?id=61576153333351";
 
 export const waLink = (msg) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -364,6 +364,15 @@ export const heroPhotos = [
   { src: "/images/stain-ring-hands.jpg", alt: "Rich natural henna stain on hands", pos: "center 30%" },
 ];
 
+// Fixed images used around the page (editable in the admin panel).
+export const siteImages = {
+  promiseTradition: "/images/promise-tradition.jpg",
+  promiseStain: "/images/promise-stain.jpg",
+  coneNormal: "/images/product-cones-powder.jpg",
+  coneBridal: "/images/bridal-cones.jpg",
+  knowYourHenna: "/images/know-your-henna.jpg",
+};
+
 export const galleryPhotos = [
   { src: "/images/stain-teal-hands.jpg", alt: "Deep rose henna design on both palms" },
   { src: "/images/stain-heart-palm.jpg", alt: "Floral and heart henna palm design" },
@@ -400,9 +409,9 @@ export const reviews = [
 // Live reviews: the site asks this endpoint (see api/reviews.js) for the latest Google reviews.
 // If it is not deployed or fails, the static `reviews` list above is shown instead.
 export const REVIEWS_API = "/api/reviews";
-export const GOOGLE_MAPS_URL = "https://share.google/bQ1ljaV4enDOYrlyI";
-export const MAP_EMBED = "https://maps.google.com/maps?q=12.939727,78.7180565&z=16&output=embed";
-export const ADDRESS = "Mohammed Ali, 28/28, 2nd Cross Street, Pernambut, Tamil Nadu 635810";
+export let GOOGLE_MAPS_URL = "https://share.google/bQ1ljaV4enDOYrlyI";
+export let MAP_EMBED = "https://maps.google.com/maps?q=12.939727,78.7180565&z=16&output=embed";
+export let ADDRESS = "Mohammed Ali, 28/28, 2nd Cross Street, Pernambut, Tamil Nadu 635810";
 export const RATING = { score: "4.9", count: 17 };
 
 // Latest reels from @ishahhenna (newest first).
@@ -417,3 +426,59 @@ export const REEL_CODES = [
   "DbtJGhNvltH",
   "DZy9-aAvU6r",
 ];
+
+
+// ---------------------------------------------------------------------------
+// CMS: the admin panel saves edits to the Backend. On start-up the site loads them
+// (GET /api/content) and applies them over the defaults above. If the Backend is
+// unreachable the defaults above are used, so the site never breaks.
+// ---------------------------------------------------------------------------
+export const API_BASE = (import.meta.env?.VITE_API_URL || "").replace(/\/$/, "");
+
+const withBase = (v) => {
+  if (typeof v === "string") return v.startsWith("/uploads/") ? API_BASE + v : v;
+  if (Array.isArray(v)) return v.map(withBase);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, withBase(x)]));
+  return v;
+};
+
+const replaceArray = (target, next) => {
+  if (Array.isArray(next)) target.splice(0, target.length, ...next);
+};
+
+export function applyCms(raw) {
+  if (!raw || typeof raw !== "object") return false;
+  const d = withBase(raw);
+  const st = d.settings || {};
+  if (st.PHONE_DISPLAY) PHONE_DISPLAY = st.PHONE_DISPLAY;
+  if (st.PHONE_TEL) PHONE_TEL = st.PHONE_TEL;
+  if (st.WA_NUMBER) WA_NUMBER = st.WA_NUMBER;
+  if (st.INSTAGRAM) INSTAGRAM = st.INSTAGRAM;
+  if (st.YOUTUBE) YOUTUBE = st.YOUTUBE;
+  if (st.FACEBOOK) FACEBOOK = st.FACEBOOK;
+  if (st.GOOGLE_MAPS_URL) GOOGLE_MAPS_URL = st.GOOGLE_MAPS_URL;
+  if (st.MAP_EMBED) MAP_EMBED = st.MAP_EMBED;
+  if (st.ADDRESS) ADDRESS = st.ADDRESS;
+  if (st.RATING) Object.assign(RATING, st.RATING);
+  if (d.content?.en) content.en = d.content.en;
+  if (d.content?.ur) content.ur = d.content.ur;
+  if (d.images) Object.assign(siteImages, d.images);
+  replaceArray(heroPhotos, d.heroPhotos);
+  replaceArray(galleryPhotos, d.galleryPhotos);
+  replaceArray(reviews, d.reviews);
+  replaceArray(REEL_CODES, d.reelCodes);
+  return true;
+}
+
+export async function loadCms(timeoutMs = 2500) {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), timeoutMs);
+    const r = await fetch(`${API_BASE}/api/content`, { signal: ctl.signal });
+    clearTimeout(timer);
+    if (!r.ok) return false;
+    return applyCms(await r.json());
+  } catch {
+    return false;
+  }
+}

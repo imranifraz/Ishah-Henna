@@ -43,5 +43,13 @@ function reviewsApi() {
 export default defineConfig({
   plugins: [react(), reviewsApi()],
   css: { postcss: { plugins: [] } },
-  server: { port: 3000 },
+  server: {
+    port: 3000,
+    // Admin-panel content and uploaded images come from the Backend (npm run dev in /Backend).
+    proxy: {
+      "/api/content": "http://localhost:4000",
+      "/uploads": "http://localhost:4000",
+    },
+  },
+  build: { target: "es2022" },
 });
