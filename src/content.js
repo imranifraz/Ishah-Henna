@@ -2,6 +2,8 @@ export const PHONE_DISPLAY = "+91 93604 79559";
 export const PHONE_TEL = "+919360479559";
 export const WA_NUMBER = "919360479559";
 export const INSTAGRAM = "https://www.instagram.com/ishahhenna/";
+export const YOUTUBE = "https://www.youtube.com/@IshahHenna";
+export const FACEBOOK = "https://www.facebook.com/profile.php?id=61576153333351";
 
 export const waLink = (msg) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -398,7 +400,7 @@ export const reviews = [
 // Live reviews: the site asks this endpoint (see api/reviews.js) for the latest Google reviews.
 // If it is not deployed or fails, the static `reviews` list above is shown instead.
 export const REVIEWS_API = "/api/reviews";
-export const GOOGLE_MAPS_URL = "https://www.google.com/maps?cid=15548379628966857429";
+export const GOOGLE_MAPS_URL = "https://share.google/bQ1ljaV4enDOYrlyI";
 export const MAP_EMBED = "https://maps.google.com/maps?q=12.939727,78.7180565&z=16&output=embed";
 export const ADDRESS = "Mohammed Ali, 28/28, 2nd Cross Street, Pernambut, Tamil Nadu 635810";
 export const RATING = { score: "4.9", count: 17 };

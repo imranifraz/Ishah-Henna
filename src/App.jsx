@@ -40,6 +40,8 @@ import {
   PHONE_DISPLAY,
   PHONE_TEL,
   INSTAGRAM,
+  YOUTUBE,
+  FACEBOOK,
 } from "./content.js";
 import { Sprig, Jali, Mandala } from "./Ornaments.jsx";
 import Story from "./Story.jsx";
@@ -65,6 +67,19 @@ const InstagramIcon = (props) => (
     <rect x="3" y="3" width="18" height="18" rx="5" />
     <circle cx="12" cy="12" r="4" />
     <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const YoutubeIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" {...props}>
+    <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+    <path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const FacebookIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" {...props}>
+    <path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.6V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9.2c0-.4.2-.7 1-.7z" strokeLinejoin="round" />
   </svg>
 );
 
@@ -334,6 +349,8 @@ function Header({ t, lang, setLang, onStory }) {
                 <a href={INSTAGRAM} target="_blank" rel="noreferrer">
                   Instagram
                 </a>
+                <a href={YOUTUBE} target="_blank" rel="noreferrer">YouTube</a>
+                <a href={FACEBOOK} target="_blank" rel="noreferrer">Facebook</a>
               </div>
               <a
                 className="btn drawer__cta"
@@ -889,6 +906,20 @@ function Contact({ t }) {
                 <small>{t.contact.instagram}</small>
               </span>
             </a>
+            <a className="contact__way" href={YOUTUBE} target="_blank" rel="noreferrer">
+              <span className="ico"><YoutubeIcon width={18} height={18} /></span>
+              <span>
+                <strong>YouTube</strong>
+                <small>@IshahHenna</small>
+              </span>
+            </a>
+            <a className="contact__way" href={FACEBOOK} target="_blank" rel="noreferrer">
+              <span className="ico"><FacebookIcon width={18} height={18} /></span>
+              <span>
+                <strong>Facebook</strong>
+                <small>Ishah Henna</small>
+              </span>
+            </a>
             <a className="contact__way" href={`tel:${PHONE_TEL}`}>
               <span className="ico"><Phone size={18} /></span>
               <span>
@@ -942,6 +973,12 @@ function Footer({ t, onStory }) {
             </a>
             <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label={t.contact.instagram}>
               <InstagramIcon width={18} height={18} />
+            </a>
+            <a href={YOUTUBE} target="_blank" rel="noreferrer" aria-label="YouTube">
+              <YoutubeIcon width={18} height={18} />
+            </a>
+            <a href={FACEBOOK} target="_blank" rel="noreferrer" aria-label="Facebook">
+              <FacebookIcon width={18} height={18} />
             </a>
             <a href={`tel:${PHONE_TEL}`} aria-label={PHONE_DISPLAY}>
               <Phone size={18} />
