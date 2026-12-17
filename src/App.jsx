@@ -32,6 +32,7 @@ import {
   REVIEWS_API,
   RATING,
   REEL_CODES,
+  REELS_FEED_URL,
   GOOGLE_MAPS_URL,
   MAP_EMBED,
   ADDRESS,
@@ -712,10 +713,23 @@ function useReels() {
   );
   useEffect(() => {
     let alive = true;
-    fetch("/api/reels")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => {
-        const mapped = (d.reels || []).map((p) => ({ id: p.id, permalink: p.permalink, thumb: p.thumb }));
+    const fromApi = () =>
+      fetch("/api/reels")
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d) => (d.reels || []).map((p) => ({ id: p.id, permalink: p.permalink, thumb: p.thumb })));
+    // Static hosting (no /api): read the Behold feed straight from the browser.
+    const fromFeed = () =>
+      fetch(REELS_FEED_URL)
+        .then((r) => r.json())
+        .then((d) =>
+          (d.posts || d.data || [])
+            .filter((p) => /VIDEO|REEL/i.test(String(p.mediaType || p.media_type || "")))
+            .slice(0, 12)
+            .map((p) => ({ id: p.id, permalink: p.permalink, thumb: null }))
+        );
+    fromApi()
+      .catch(() => (REELS_FEED_URL ? fromFeed() : []))
+      .then((mapped) => {
         if (alive && mapped.length) setItems(mapped);
       })
       .catch(() => {});
